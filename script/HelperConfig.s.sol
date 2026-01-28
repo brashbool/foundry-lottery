@@ -18,6 +18,7 @@ abstract contract CodeConstants {
 
 contract HelperConfig is CodeConstants, Script {
     error HelperConfig__InvalidChainId();
+
     struct NetworkConfig {
         uint256 enteranceFee;
         uint256 interval;
@@ -36,9 +37,7 @@ contract HelperConfig is CodeConstants, Script {
         networkConfigs[ETH_SEPOLIA_CHAIN_ID] = getSepoliaEthConfig();
     }
 
-    function getConfigByChaidId(
-        uint256 chainId
-    ) public returns (NetworkConfig memory) {
+    function getConfigByChaidId(uint256 chainId) public returns (NetworkConfig memory) {
         if (networkConfigs[chainId].vrfCoordinator != address(0)) {
             return networkConfigs[chainId];
         } else if (chainId == LOCAL_CHAIN_ID) {
@@ -53,17 +52,16 @@ contract HelperConfig is CodeConstants, Script {
     }
 
     function getSepoliaEthConfig() public pure returns (NetworkConfig memory) {
-        return
-            NetworkConfig({
-                enteranceFee: 0.01 ether, //1e16
-                interval: 30, //30 seconds
-                vrfCoordinator: 0x9DdfaCa8183c41ad55329BdeeD9F6A8d53168B1B,
-                gasLane: 0x787d74caea10b2b357790d5b5247c2f63d1d91572a9846f780606e4d953677ae,
-                callbackGasLimit: 500000, //500,000 gas
-                subscriptionId: 37393854038319611815486077303906451427026230925347885901797979890443725607968,
-                link: 0x779877A7B0D9E8603169DdbD7836e478b4624789,
-                account: 0xf9A39F3823a11D2bc4999582234B0A8197F51706
-            });
+        return NetworkConfig({
+            enteranceFee: 0.01 ether, //1e16
+            interval: 30, //30 seconds
+            vrfCoordinator: 0x9DdfaCa8183c41ad55329BdeeD9F6A8d53168B1B,
+            gasLane: 0x787d74caea10b2b357790d5b5247c2f63d1d91572a9846f780606e4d953677ae,
+            callbackGasLimit: 500000, //500,000 gas
+            subscriptionId: 37393854038319611815486077303906451427026230925347885901797979890443725607968,
+            link: 0x779877A7B0D9E8603169DdbD7836e478b4624789,
+            account: 0xf9A39F3823a11D2bc4999582234B0A8197F51706
+        });
     }
 
     function getOrCreateAnvilEthConfig() public returns (NetworkConfig memory) {
@@ -74,11 +72,8 @@ contract HelperConfig is CodeConstants, Script {
         //Deploy mocks and such
 
         vm.startBroadcast();
-        VRFCoordinatorV2_5Mock vrfCoordinatorMock = new VRFCoordinatorV2_5Mock(
-            MOCK_BASE_FEE,
-            MOCK_GAS_PRICE_LINK,
-            MOCK_WEI_PER_UNIT_LINK
-        );
+        VRFCoordinatorV2_5Mock vrfCoordinatorMock =
+            new VRFCoordinatorV2_5Mock(MOCK_BASE_FEE, MOCK_GAS_PRICE_LINK, MOCK_WEI_PER_UNIT_LINK);
         LinkToken linkToken = new LinkToken();
         vm.stopBroadcast();
 
